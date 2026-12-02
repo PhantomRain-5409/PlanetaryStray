@@ -1,0 +1,25 @@
+{
+  "type": "planetary_stray:machine",
+  "machine": "planetary_stray:reaction_vessel",
+  "primary_inputs": [
+    {
+      "item": "planetary_stray:carbon_powder"
+    }
+  ],
+  "secondary_inputs": [
+    {
+      "item": "planetary_stray:compressed_oxygen_canister"
+    }
+  ],
+  "condition_inputs": [],
+  "required_conditions": [
+    "heating_enabled"
+  ],
+  "outputs": [
+    {
+      "item": "planetary_stray:compressed_co2_canister",
+      "count": 1
+    }
+  ],
+  "duration": 100
+}

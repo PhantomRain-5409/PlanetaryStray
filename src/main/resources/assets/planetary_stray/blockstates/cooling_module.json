@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "planetary_stray:block/cooling_module"
+    },
+    "facing=east": {
+      "model": "planetary_stray:block/cooling_module",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "planetary_stray:block/cooling_module",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "planetary_stray:block/cooling_module",
+      "y": 270
+    }
+  }
+}

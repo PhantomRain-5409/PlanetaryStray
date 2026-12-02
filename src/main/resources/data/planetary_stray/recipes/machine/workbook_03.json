@@ -1,0 +1,29 @@
+{
+  "type": "planetary_stray:machine",
+  "machine": "planetary_stray:assembly_machine",
+  "primary_inputs": [
+    {
+      "item": "planetary_stray:machine_frame"
+    }
+  ],
+  "secondary_inputs": [
+    {
+      "item": "minecraft:piston"
+    },
+    {
+      "item": "minecraft:redstone"
+    },
+    {
+      "item": "planetary_stray:liquid_canister"
+    }
+  ],
+  "condition_inputs": [],
+  "required_conditions": [],
+  "outputs": [
+    {
+      "item": "planetary_stray:metal_stamper",
+      "count": 1
+    }
+  ],
+  "duration": 100
+}

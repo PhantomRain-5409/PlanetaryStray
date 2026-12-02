@@ -1,0 +1,25 @@
+{
+  "type": "planetary_stray:machine",
+  "machine": "planetary_stray:electrolysis_machine",
+  "primary_inputs": [
+    {
+      "item": "planetary_stray:bauxite"
+    }
+  ],
+  "secondary_inputs": [],
+  "condition_inputs": [],
+  "required_conditions": [
+    "heating_enabled"
+  ],
+  "outputs": [
+    {
+      "item": "planetary_stray:aluminum_ingot",
+      "count": 1
+    },
+    {
+      "item": "planetary_stray:compressed_co2_canister",
+      "count": 1
+    }
+  ],
+  "duration": 100
+}

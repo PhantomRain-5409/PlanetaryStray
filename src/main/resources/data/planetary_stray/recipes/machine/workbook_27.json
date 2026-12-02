@@ -1,0 +1,35 @@
+{
+  "type": "planetary_stray:machine",
+  "machine": "planetary_stray:crushing_separator",
+  "primary_inputs": [
+    [
+      {
+        "item": "minecraft:granite"
+      },
+      {
+        "item": "planetary_stray:impact_breccia"
+      }
+    ]
+  ],
+  "secondary_inputs": [],
+  "condition_inputs": [
+    {
+      "ingredient": {
+        "item": "planetary_stray:quartz_data_card"
+      },
+      "consume": true
+    }
+  ],
+  "required_conditions": [],
+  "outputs": [
+    {
+      "item": "planetary_stray:pure_quartz",
+      "count": 1
+    },
+    {
+      "item": "planetary_stray:rock_shard",
+      "count": 1
+    }
+  ],
+  "duration": 100
+}

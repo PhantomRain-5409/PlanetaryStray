@@ -1,0 +1,29 @@
+{
+  "type": "planetary_stray:machine",
+  "machine": "planetary_stray:assembly_machine",
+  "primary_inputs": [
+    {
+      "item": "planetary_stray:machine_frame"
+    }
+  ],
+  "secondary_inputs": [
+    {
+      "item": "minecraft:copper_ingot"
+    },
+    {
+      "item": "minecraft:blast_furnace"
+    },
+    {
+      "item": "minecraft:redstone"
+    }
+  ],
+  "condition_inputs": [],
+  "required_conditions": [],
+  "outputs": [
+    {
+      "item": "planetary_stray:arc_furnace",
+      "count": 1
+    }
+  ],
+  "duration": 100
+}

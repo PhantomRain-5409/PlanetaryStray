@@ -1,0 +1,25 @@
+{
+  "type": "planetary_stray:machine",
+  "machine": "planetary_stray:reaction_vessel",
+  "primary_inputs": [
+    {
+      "item": "planetary_stray:compressed_nitrogen_canister"
+    }
+  ],
+  "secondary_inputs": [
+    {
+      "item": "planetary_stray:compressed_hydrogen_canister"
+    }
+  ],
+  "condition_inputs": [],
+  "required_conditions": [
+    "catalyst_enabled"
+  ],
+  "outputs": [
+    {
+      "item": "planetary_stray:compressed_ammonia_canister",
+      "count": 1
+    }
+  ],
+  "duration": 100
+}

@@ -1,0 +1,32 @@
+{
+  "type": "planetary_stray:machine",
+  "machine": "planetary_stray:assembly_machine",
+  "primary_inputs": [
+    {
+      "item": "planetary_stray:machine_frame"
+    }
+  ],
+  "secondary_inputs": [
+    {
+      "item": "minecraft:loom"
+    },
+    {
+      "item": "planetary_stray:electric_motor"
+    },
+    {
+      "item": "minecraft:redstone"
+    },
+    {
+      "item": "planetary_stray:liquid_canister"
+    }
+  ],
+  "condition_inputs": [],
+  "required_conditions": [],
+  "outputs": [
+    {
+      "item": "planetary_stray:fiber_synthesizer",
+      "count": 1
+    }
+  ],
+  "duration": 100
+}

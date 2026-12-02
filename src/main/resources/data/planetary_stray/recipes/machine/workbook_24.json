@@ -1,0 +1,30 @@
+{
+  "type": "planetary_stray:machine",
+  "machine": "planetary_stray:crushing_separator",
+  "primary_inputs": [
+    {
+      "item": "planetary_stray:moon_highland_anorthosite"
+    }
+  ],
+  "secondary_inputs": [],
+  "condition_inputs": [
+    {
+      "ingredient": {
+        "item": "planetary_stray:anorthite_data_card"
+      },
+      "consume": true
+    }
+  ],
+  "required_conditions": [],
+  "outputs": [
+    {
+      "item": "planetary_stray:anorthite",
+      "count": 1
+    },
+    {
+      "item": "planetary_stray:rock_shard",
+      "count": 1
+    }
+  ],
+  "duration": 100
+}

@@ -1,0 +1,25 @@
+{
+  "type": "planetary_stray:machine",
+  "machine": "planetary_stray:reaction_vessel",
+  "primary_inputs": [
+    {
+      "item": "planetary_stray:epichlorohydrin_canister"
+    }
+  ],
+  "secondary_inputs": [
+    {
+      "item": "planetary_stray:light_oil_canister"
+    }
+  ],
+  "condition_inputs": [],
+  "required_conditions": [
+    "catalyst_enabled"
+  ],
+  "outputs": [
+    {
+      "item": "planetary_stray:aero_epoxy_resin",
+      "count": 1
+    }
+  ],
+  "duration": 100
+}

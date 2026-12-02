@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "planetary_stray:block/machine_frame",
+    "particle": "planetary_stray:block/machine_frame"
+  }
+}

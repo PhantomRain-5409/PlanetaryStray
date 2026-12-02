@@ -1,0 +1,33 @@
+{
+  "type": "planetary_stray:machine",
+  "machine": "planetary_stray:reaction_vessel",
+  "primary_inputs": [
+    {
+      "item": "planetary_stray:carbolic_oil_canister"
+    }
+  ],
+  "secondary_inputs": [
+    {
+      "item": "planetary_stray:methanol_canister"
+    }
+  ],
+  "condition_inputs": [
+    {
+      "ingredient": {
+        "item": "planetary_stray:compressed_oxygen_canister"
+      },
+      "consume": true
+    }
+  ],
+  "required_conditions": [
+    "catalyst_enabled",
+    "heating_enabled"
+  ],
+  "outputs": [
+    {
+      "item": "planetary_stray:phenolic_resin",
+      "count": 1
+    }
+  ],
+  "duration": 100
+}

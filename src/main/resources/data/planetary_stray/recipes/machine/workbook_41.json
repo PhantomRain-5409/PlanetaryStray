@@ -1,0 +1,23 @@
+{
+  "type": "planetary_stray:machine",
+  "machine": "planetary_stray:arc_furnace",
+  "primary_inputs": [
+    {
+      "item": "planetary_stray:aluminum_ingot"
+    }
+  ],
+  "secondary_inputs": [
+    {
+      "item": "planetary_stray:magnesium_ingot"
+    }
+  ],
+  "condition_inputs": [],
+  "required_conditions": [],
+  "outputs": [
+    {
+      "item": "planetary_stray:light_alloy",
+      "count": 1
+    }
+  ],
+  "duration": 100
+}

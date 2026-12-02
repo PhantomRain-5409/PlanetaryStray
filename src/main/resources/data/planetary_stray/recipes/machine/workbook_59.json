@@ -1,0 +1,29 @@
+{
+  "type": "planetary_stray:machine",
+  "machine": "planetary_stray:reaction_vessel",
+  "primary_inputs": [
+    {
+      "item": "planetary_stray:compressed_co2_canister"
+    }
+  ],
+  "secondary_inputs": [
+    {
+      "item": "planetary_stray:compressed_hydrogen_canister"
+    }
+  ],
+  "condition_inputs": [],
+  "required_conditions": [
+    "catalyst_enabled"
+  ],
+  "outputs": [
+    {
+      "item": "planetary_stray:methanol_canister",
+      "count": 1
+    },
+    {
+      "item": "planetary_stray:water_canister",
+      "count": 1
+    }
+  ],
+  "duration": 100
+}

@@ -1,0 +1,33 @@
+{
+  "type": "planetary_stray:machine",
+  "machine": "planetary_stray:reaction_vessel",
+  "primary_inputs": [
+    {
+      "item": "planetary_stray:crude_fiber"
+    }
+  ],
+  "secondary_inputs": [],
+  "condition_inputs": [
+    {
+      "ingredient": {
+        "item": "planetary_stray:compressed_hydrogen_canister"
+      },
+      "consume": true
+    }
+  ],
+  "required_conditions": [
+    "catalyst_enabled",
+    "heating_enabled"
+  ],
+  "outputs": [
+    {
+      "item": "planetary_stray:methanol_canister",
+      "count": 1
+    },
+    {
+      "item": "planetary_stray:ethylene_glycol_canister",
+      "count": 1
+    }
+  ],
+  "duration": 100
+}

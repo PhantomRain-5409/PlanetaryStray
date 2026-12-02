@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "planetary_stray:polished_sintered_moon_regolith"
+    }
+  },
+  "result": {
+    "item": "planetary_stray:polished_sintered_moon_regolith_bricks",
+    "count": 4
+  }
+}

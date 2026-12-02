@@ -1,0 +1,28 @@
+{
+  "type": "planetary_stray:machine",
+  "machine": "planetary_stray:analyzer",
+  "primary_inputs": [
+    [
+      {
+        "item": "minecraft:granite"
+      },
+      {
+        "item": "planetary_stray:lepidolite"
+      }
+    ]
+  ],
+  "secondary_inputs": [
+    {
+      "item": "planetary_stray:data_card"
+    }
+  ],
+  "condition_inputs": [],
+  "required_conditions": [],
+  "outputs": [
+    {
+      "item": "planetary_stray:lepidolite_data_card",
+      "count": 1
+    }
+  ],
+  "duration": 100
+}

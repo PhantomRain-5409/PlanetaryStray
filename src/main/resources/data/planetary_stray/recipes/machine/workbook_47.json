@@ -1,0 +1,21 @@
+{
+  "type": "planetary_stray:machine",
+  "machine": "planetary_stray:liquid_separator",
+  "primary_inputs": [
+    {
+      "item": "planetary_stray:light_oil_canister"
+    }
+  ],
+  "secondary_inputs": [],
+  "condition_inputs": [],
+  "required_conditions": [
+    "heating_enabled"
+  ],
+  "outputs": [
+    {
+      "item": "planetary_stray:compressed_olefin_canister",
+      "count": 1
+    }
+  ],
+  "duration": 100
+}

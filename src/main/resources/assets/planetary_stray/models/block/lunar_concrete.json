@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "planetary_stray:block/lunar_concrete_side",
+    "top": "planetary_stray:block/lunar_concrete_top",
+    "bottom": "planetary_stray:block/lunar_concrete_top"
+  }
+}

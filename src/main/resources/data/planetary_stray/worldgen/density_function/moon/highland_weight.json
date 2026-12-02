@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:clamp",
+  "input": {
+    "type": "minecraft:mul",
+    "argument1": 2.5,
+    "argument2": {
+      "type": "minecraft:add",
+      "argument1": "planetary_stray:moon/regions",
+      "argument2": -0.08
+    }
+  },
+  "min": 0.0,
+  "max": 1.0
+}

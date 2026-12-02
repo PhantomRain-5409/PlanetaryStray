@@ -1,0 +1,30 @@
+{
+  "type": "planetary_stray:machine",
+  "machine": "planetary_stray:crushing_separator",
+  "primary_inputs": [
+    {
+      "item": "planetary_stray:ilmenite_ore_gravel"
+    }
+  ],
+  "secondary_inputs": [],
+  "condition_inputs": [
+    {
+      "ingredient": {
+        "item": "planetary_stray:mineral_data_card"
+      },
+      "consume": true
+    }
+  ],
+  "required_conditions": [],
+  "outputs": [
+    {
+      "item": "planetary_stray:raw_ilmenite",
+      "count": 1
+    },
+    {
+      "item": "planetary_stray:compressed_he3_canister",
+      "count": 1
+    }
+  ],
+  "duration": 100
+}

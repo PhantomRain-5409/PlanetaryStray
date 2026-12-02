@@ -1,0 +1,18 @@
+.gradle/
+build/
+run/
+out/
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+
+# 本地参考资料、工具与文档。
+resource/
+docs/
+tools/
+*.md
+!gradle/wrapper/gradle-wrapper.jar
+!README.md
+启动客户端.bat

@@ -1,0 +1,26 @@
+{
+  "type": "planetary_stray:machine",
+  "machine": "planetary_stray:reduction_furnace",
+  "primary_inputs": [
+    {
+      "item": "planetary_stray:anorthite"
+    }
+  ],
+  "secondary_inputs": [],
+  "condition_inputs": [
+    {
+      "ingredient": {
+        "item": "planetary_stray:compressed_hydrogen_canister"
+      },
+      "consume": true
+    }
+  ],
+  "required_conditions": [],
+  "outputs": [
+    {
+      "item": "planetary_stray:aluminum_ingot",
+      "count": 1
+    }
+  ],
+  "duration": 100
+}

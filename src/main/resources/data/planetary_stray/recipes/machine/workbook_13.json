@@ -1,0 +1,26 @@
+{
+  "type": "planetary_stray:machine",
+  "machine": "planetary_stray:assembly_machine",
+  "primary_inputs": [
+    {
+      "item": "planetary_stray:machine_frame"
+    }
+  ],
+  "secondary_inputs": [
+    {
+      "item": "minecraft:copper_ingot"
+    },
+    {
+      "item": "minecraft:lava_bucket"
+    }
+  ],
+  "condition_inputs": [],
+  "required_conditions": [],
+  "outputs": [
+    {
+      "item": "planetary_stray:heating_module",
+      "count": 1
+    }
+  ],
+  "duration": 100
+}

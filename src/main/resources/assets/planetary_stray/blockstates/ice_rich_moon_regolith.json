@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "planetary_stray:block/ice_rich_moon_regolith"
+    }
+  }
+}

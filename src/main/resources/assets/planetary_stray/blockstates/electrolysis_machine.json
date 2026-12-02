@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "planetary_stray:block/electrolysis_machine"
+    },
+    "facing=east": {
+      "model": "planetary_stray:block/electrolysis_machine",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "planetary_stray:block/electrolysis_machine",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "planetary_stray:block/electrolysis_machine",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "planetary_stray:machine",
+  "machine": "planetary_stray:crushing_separator",
+  "primary_inputs": [
+    {
+      "item": "minecraft:charcoal"
+    }
+  ],
+  "secondary_inputs": [],
+  "condition_inputs": [],
+  "required_conditions": [],
+  "outputs": [
+    {
+      "item": "planetary_stray:carbon_powder",
+      "count": 1
+    }
+  ],
+  "duration": 100
+}

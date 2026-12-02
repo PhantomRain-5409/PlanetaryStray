@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "planetary_stray:block/machine_frame",
+    "top": "planetary_stray:block/redstone_generator_top",
+    "bottom": "planetary_stray:block/redstone_generator_top",
+    "particle": "planetary_stray:block/machine_frame"
+  }
+}

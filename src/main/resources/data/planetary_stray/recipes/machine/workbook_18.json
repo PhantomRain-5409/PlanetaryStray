@@ -1,0 +1,28 @@
+{
+  "type": "planetary_stray:machine",
+  "machine": "planetary_stray:analyzer",
+  "primary_inputs": [
+    [
+      {
+        "item": "minecraft:raw_copper"
+      },
+      {
+        "item": "planetary_stray:millerite"
+      }
+    ]
+  ],
+  "secondary_inputs": [
+    {
+      "item": "planetary_stray:data_card"
+    }
+  ],
+  "condition_inputs": [],
+  "required_conditions": [],
+  "outputs": [
+    {
+      "item": "planetary_stray:millerite_data_card",
+      "count": 1
+    }
+  ],
+  "duration": 100
+}

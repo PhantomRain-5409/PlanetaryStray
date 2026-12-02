@@ -1,0 +1,6 @@
+{
+  "type": "planetary_stray:craters",
+  "noise": "planetary_stray:crater_layout",
+  "spacing": 128,
+  "depth": 16.0
+}

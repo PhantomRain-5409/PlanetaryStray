@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "planetary_stray:block/machine_frame"
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "type": "planetary_stray:machine",
+  "machine": "planetary_stray:fiber_synthesizer",
+  "primary_inputs": [
+    {
+      "item": "planetary_stray:moon_maria_basalt"
+    }
+  ],
+  "secondary_inputs": [
+    {
+      "item": "planetary_stray:ethylene_glycol_canister"
+    }
+  ],
+  "condition_inputs": [
+    {
+      "ingredient": {
+        "item": "planetary_stray:compressed_nitrogen_canister"
+      },
+      "consume": true
+    }
+  ],
+  "required_conditions": [
+    "heating_enabled"
+  ],
+  "outputs": [
+    {
+      "item": "planetary_stray:basalt_fiber",
+      "count": 1
+    }
+  ],
+  "duration": 100
+}

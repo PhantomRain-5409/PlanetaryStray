@@ -1,0 +1,147 @@
+{
+  "type": "minecraft:interpolated",
+  "argument": {
+    "type": "minecraft:flat_cache",
+    "argument": {
+      "type": "minecraft:clamp",
+      "input": {
+        "type": "minecraft:add",
+        "argument1": {
+          "type": "minecraft:add",
+          "argument1": {
+            "type": "minecraft:mul",
+            "argument1": {
+              "type": "minecraft:add",
+              "argument1": {
+                "type": "minecraft:mul",
+                "argument1": {
+                  "type": "minecraft:add",
+                  "argument1": 84.0,
+                  "argument2": {
+                    "type": "minecraft:add",
+                    "argument1": {
+                      "type": "minecraft:mul",
+                      "argument1": -32.0,
+                      "argument2": "planetary_stray:moon/mare_weight"
+                    },
+                    "argument2": {
+                      "type": "minecraft:mul",
+                      "argument1": 7.0,
+                      "argument2": {
+                        "type": "minecraft:noise",
+                        "noise": "planetary_stray:relief",
+                        "xz_scale": 1.0,
+                        "y_scale": 0.0
+                      }
+                    }
+                  }
+                },
+                "argument2": {
+                  "type": "minecraft:add",
+                  "argument1": 1.0,
+                  "argument2": {
+                    "type": "minecraft:mul",
+                    "argument1": -1.0,
+                    "argument2": "planetary_stray:moon/highland_weight"
+                  }
+                }
+              },
+              "argument2": {
+                "type": "minecraft:mul",
+                "argument1": {
+                  "type": "minecraft:add",
+                  "argument1": 150.0,
+                  "argument2": {
+                    "type": "minecraft:add",
+                    "argument1": {
+                      "type": "minecraft:mul",
+                      "argument1": 28.0,
+                      "argument2": {
+                        "type": "minecraft:abs",
+                        "argument": {
+                          "type": "minecraft:noise",
+                          "noise": "planetary_stray:ridges",
+                          "xz_scale": 1.0,
+                          "y_scale": 0.0
+                        }
+                      }
+                    },
+                    "argument2": {
+                      "type": "minecraft:mul",
+                      "argument1": 12.0,
+                      "argument2": {
+                        "type": "minecraft:noise",
+                        "noise": "planetary_stray:relief",
+                        "xz_scale": 1.0,
+                        "y_scale": 0.0
+                      }
+                    }
+                  }
+                },
+                "argument2": "planetary_stray:moon/highland_weight"
+              }
+            },
+            "argument2": {
+              "type": "minecraft:add",
+              "argument1": 1.0,
+              "argument2": {
+                "type": "minecraft:mul",
+                "argument1": -1.0,
+                "argument2": "planetary_stray:moon/ice_weight"
+              }
+            }
+          },
+          "argument2": {
+            "type": "minecraft:mul",
+            "argument1": {
+              "type": "minecraft:add",
+              "argument1": 70.0,
+              "argument2": {
+                "type": "minecraft:add",
+                "argument1": "planetary_stray:moon/ice_dome",
+                "argument2": {
+                  "type": "minecraft:mul",
+                  "argument1": 2.0,
+                  "argument2": {
+                    "type": "minecraft:noise",
+                    "noise": "planetary_stray:relief",
+                    "xz_scale": 1.0,
+                    "y_scale": 0.0
+                  }
+                }
+              }
+            },
+            "argument2": "planetary_stray:moon/ice_weight"
+          }
+        },
+        "argument2": {
+          "type": "minecraft:mul",
+          "argument1": {
+            "type": "minecraft:mul",
+            "argument1": "planetary_stray:moon/craters",
+            "argument2": {
+              "type": "minecraft:add",
+              "argument1": 1.0,
+              "argument2": {
+                "type": "minecraft:mul",
+                "argument1": -0.45,
+                "argument2": "planetary_stray:moon/mare_weight"
+              }
+            }
+          },
+          "argument2": {
+            "type": "minecraft:add",
+            "argument1": 1.0,
+            "argument2": {
+              "type": "minecraft:mul",
+              "argument1": -0.9,
+              "argument2": "planetary_stray:moon/ice_weight"
+            }
+          }
+        }
+      },
+      "min": 24.0,
+      "max": 224.0
+    }
+  }
+}

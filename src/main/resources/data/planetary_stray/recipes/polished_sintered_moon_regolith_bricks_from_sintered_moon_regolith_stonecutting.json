@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "planetary_stray:sintered_moon_regolith"
+  },
+  "result": "planetary_stray:polished_sintered_moon_regolith_bricks",
+  "count": 1
+}

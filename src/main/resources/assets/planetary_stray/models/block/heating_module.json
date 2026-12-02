@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "planetary_stray:block/machine_frame",
+    "up": "planetary_stray:block/machine_frame",
+    "north": "planetary_stray:block/heating_module",
+    "south": "planetary_stray:block/machine_frame",
+    "west": "planetary_stray:block/machine_frame",
+    "east": "planetary_stray:block/machine_frame",
+    "particle": "planetary_stray:block/machine_frame"
+  }
+}

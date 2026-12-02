@@ -1,0 +1,23 @@
+{
+  "type": "planetary_stray:machine",
+  "machine": "planetary_stray:electrolysis_machine",
+  "primary_inputs": [
+    {
+      "item": "minecraft:raw_gold"
+    }
+  ],
+  "secondary_inputs": [],
+  "condition_inputs": [],
+  "required_conditions": [],
+  "outputs": [
+    {
+      "item": "planetary_stray:ferroplatinum",
+      "count": 1
+    },
+    {
+      "item": "minecraft:gold_ingot",
+      "count": 1
+    }
+  ],
+  "duration": 100
+}

@@ -1,0 +1,21 @@
+{
+  "type": "planetary_stray:machine",
+  "machine": "planetary_stray:electrolysis_machine",
+  "primary_inputs": [
+    {
+      "item": "planetary_stray:millerite"
+    }
+  ],
+  "secondary_inputs": [],
+  "condition_inputs": [],
+  "required_conditions": [
+    "heating_enabled"
+  ],
+  "outputs": [
+    {
+      "item": "planetary_stray:nickel_ingot",
+      "count": 1
+    }
+  ],
+  "duration": 100
+}

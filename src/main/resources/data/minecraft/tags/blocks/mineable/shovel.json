@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "planetary_stray:moon_regolith",
+    "planetary_stray:fine_moon_regolith",
+    "planetary_stray:glassy_moon_regolith",
+    "planetary_stray:ice_rich_moon_regolith",
+    "planetary_stray:ilmenite_ore_gravel",
+    "planetary_stray:bauxite_gravel"
+  ]
+}

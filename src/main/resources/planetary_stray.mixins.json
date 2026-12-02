@@ -1,0 +1,10 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.ptr5409.planetary.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "planetary_stray.refmap.json",
+  "mixins": ["MoonSkyLightMixin"],
+  "client": ["client.MoonSkyMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

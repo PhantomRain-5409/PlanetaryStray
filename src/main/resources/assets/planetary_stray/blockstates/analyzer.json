@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "planetary_stray:block/analyzer"
+    },
+    "facing=east": {
+      "model": "planetary_stray:block/analyzer",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "planetary_stray:block/analyzer",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "planetary_stray:block/analyzer",
+      "y": 270
+    }
+  }
+}

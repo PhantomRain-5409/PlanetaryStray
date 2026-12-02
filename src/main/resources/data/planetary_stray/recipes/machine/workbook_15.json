@@ -1,0 +1,28 @@
+{
+  "type": "planetary_stray:machine",
+  "machine": "planetary_stray:analyzer",
+  "primary_inputs": [
+    [
+      {
+        "item": "planetary_stray:compressed_air_canister"
+      },
+      {
+        "item": "planetary_stray:compressed_nitrogen_canister"
+      }
+    ]
+  ],
+  "secondary_inputs": [
+    {
+      "item": "planetary_stray:data_card"
+    }
+  ],
+  "condition_inputs": [],
+  "required_conditions": [],
+  "outputs": [
+    {
+      "item": "planetary_stray:nitrogen_data_card",
+      "count": 1
+    }
+  ],
+  "duration": 100
+}

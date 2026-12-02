@@ -1,0 +1,28 @@
+{
+  "type": "planetary_stray:machine",
+  "machine": "planetary_stray:analyzer",
+  "primary_inputs": [
+    [
+      {
+        "item": "planetary_stray:anorthite"
+      },
+      {
+        "item": "planetary_stray:moon_highland_anorthosite"
+      }
+    ]
+  ],
+  "secondary_inputs": [
+    {
+      "item": "planetary_stray:data_card"
+    }
+  ],
+  "condition_inputs": [],
+  "required_conditions": [],
+  "outputs": [
+    {
+      "item": "planetary_stray:anorthite_data_card",
+      "count": 1
+    }
+  ],
+  "duration": 100
+}
