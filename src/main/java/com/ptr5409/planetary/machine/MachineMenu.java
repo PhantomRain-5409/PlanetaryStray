@@ -1,6 +1,7 @@
 package com.ptr5409.planetary.machine;
 
 import com.ptr5409.planetary.registry.ModMenus;
+import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.player.Inventory;
@@ -38,15 +39,7 @@ public class MachineMenu extends AbstractContainerMenu {
             });
         }
 
-        for (int row = 0; row < 3; row++) {
-            for (int column = 0; column < 9; column++) {
-                addSlot(new Slot(playerInventory, 9 + row * 9 + column,
-                        8 + column * 18, 104 + row * 18));
-            }
-        }
-        for (int column = 0; column < 9; column++) {
-            addSlot(new Slot(playerInventory, column, 8 + column * 18, 162));
-        }
+        addPlayerInventorySlots(playerInventory, this::addSlot, 104);
         addDataSlot(new net.minecraft.world.inventory.DataSlot() {
             @Override public int get() { return MachineMenu.this.machine.redstoneEnergy(); }
             @Override public void set(int value) { MachineMenu.this.syncedEnergy = value; }
@@ -63,6 +56,19 @@ public class MachineMenu extends AbstractContainerMenu {
 
     public MachineMenu(int id, Inventory playerInventory, FriendlyByteBuf buffer) {
         this(id, playerInventory, (MachineBlockEntity) playerInventory.player.level().getBlockEntity(buffer.readBlockPos()));
+    }
+
+    public static void addPlayerInventorySlots(Inventory playerInventory, Consumer<Slot> addSlot, int firstRowY) {
+        for (int row = 0; row < 3; row++) {
+            for (int column = 0; column < 9; column++) {
+                addSlot.accept(new Slot(playerInventory, 9 + row * 9 + column,
+                        8 + column * 18, firstRowY + row * 18));
+            }
+        }
+
+        for (int column = 0; column < 9; column++) {
+            addSlot.accept(new Slot(playerInventory, column, 8 + column * 18, firstRowY + 58));
+        }
     }
 
     public MachineLayout layout() {

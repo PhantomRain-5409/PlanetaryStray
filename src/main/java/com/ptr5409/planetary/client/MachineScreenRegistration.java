@@ -16,7 +16,9 @@ public final class MachineScreenRegistration {
 
     @SubscribeEvent
     public static void register(FMLClientSetupEvent event) {
-        event.enqueueWork(() -> net.minecraft.client.gui.screens.MenuScreens.register(
-                ModMenus.MACHINE.get(), MachineScreen::new));
+        event.enqueueWork(() -> {
+            MenuScreens.register(ModMenus.MACHINE.get(), MachineScreen::new);
+            MenuScreens.register(ModMenus.ANALYZER.get(), AnalyzerScreen::new);
+        });
     }
 }
