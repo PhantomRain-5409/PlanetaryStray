@@ -1,6 +1,7 @@
 package com.ptr5409.planetary.machine;
 
 import com.ptr5409.planetary.registry.ModBlockEntities;
+import com.ptr5409.planetary.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -36,9 +37,25 @@ public class MachineBlockEntity extends BlockEntity implements MenuProvider {
     private int progress;
     private int statusMask;
 
+    public static MachineBlockEntity create(BlockPos pos, BlockState state) {
+        if (state.is(ModBlocks.ANALYZER.get())) {
+            return new AnalyzerBlockEntity(pos, state);
+        }
+        return new MachineBlockEntity(pos, state);
+    }
+
     public MachineBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.MACHINE.get(), pos, state);
         items = new ItemStackHandler(MachineLayout.forBlock(state.getBlock()).inventorySlots()) {
+            @Override
+            public int getSlotLimit(int slot) {
+                if (state.is(ModBlocks.ANALYZER.get())
+                        && (slot == AnalyzerBlockEntity.BLANK_CARD || slot == AnalyzerBlockEntity.WRITTEN_CARD)) {
+                    return 1;
+                }
+                return super.getSlotLimit(slot);
+            }
+
             @Override
             protected void onContentsChanged(int slot) {
                 setChanged();
@@ -165,13 +182,15 @@ public class MachineBlockEntity extends BlockEntity implements MenuProvider {
 
     public boolean canWork() { return findRecipe() != null; }
 
-    public void workOneTick() {
-        MachineRecipe recipe = findRecipe();
-        if (recipe == null) { progress = 0; return; }
+    public void workOneTick(MachineRecipe recipe) {
         progress++;
         if (progress >= recipe.duration()) {
-            recipe.craft(this);
+            finishRecipe(recipe);
         }
+    }
+
+    protected void finishRecipe(MachineRecipe recipe) {
+        recipe.craft(this);
     }
 
     @Override

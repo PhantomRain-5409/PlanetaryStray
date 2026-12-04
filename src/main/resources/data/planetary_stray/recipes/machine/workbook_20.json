@@ -11,11 +11,7 @@
       }
     ]
   ],
-  "secondary_inputs": [
-    {
-      "item": "planetary_stray:data_card"
-    }
-  ],
+  "secondary_inputs": [],
   "condition_inputs": [],
   "required_conditions": [],
   "outputs": [

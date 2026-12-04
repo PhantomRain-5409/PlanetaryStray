@@ -48,7 +48,7 @@ public class MachineBlock extends BaseEntityBlock {
     @Nullable
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-        return new MachineBlockEntity(pos, state);
+        return MachineBlockEntity.create(pos, state);
     }
 
     @Nullable

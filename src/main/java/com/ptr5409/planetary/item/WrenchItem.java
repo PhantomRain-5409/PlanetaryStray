@@ -1,5 +1,6 @@
 package com.ptr5409.planetary.item;
 
+import com.ptr5409.planetary.machine.AnalyzerBlockEntity;
 import com.ptr5409.planetary.machine.MachineBlock;
 import com.ptr5409.planetary.machine.MachineBlockEntity;
 import com.ptr5409.planetary.machine.MachineModuleBlock;
@@ -39,6 +40,9 @@ public class WrenchItem extends Item {
         if (context.getLevel().getBlockEntity(pos) instanceof MachineBlockEntity machine) {
             // 仅回存物品库存；能量、进度等机器运行状态随拆除清空。
             recovered.getOrCreateTagElement("BlockEntityTag").put("Items", machine.items().serializeNBT());
+            if (machine instanceof AnalyzerBlockEntity analyzer) {
+                analyzer.saveAnalysis(recovered.getOrCreateTagElement("BlockEntityTag"));
+            }
             for (int slot = 0; slot < machine.items().getSlots(); slot++) {
                 machine.items().setStackInSlot(slot, ItemStack.EMPTY);
             }

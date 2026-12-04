@@ -76,7 +76,7 @@ public final class RedstoneEnergyNetwork {
             if (active.containsKey(pos)) status |= MachineBlockEntity.STATUS_WORKING;
             machine.setNetworkStatus(status);
         });
-        active.forEach((pos, recipe) -> network.machines.get(pos).workOneTick());
+        active.forEach((pos, recipe) -> network.machines.get(pos).workOneTick(recipe));
         network.machines.forEach((pos, machine) -> {
             if (!active.containsKey(pos)) machine.setProgressZero();
         });

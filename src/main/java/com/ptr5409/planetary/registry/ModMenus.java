@@ -1,6 +1,7 @@
 package com.ptr5409.planetary.registry;
 
 import com.ptr5409.planetary.PlanetaryStray;
+import com.ptr5409.planetary.machine.AnalyzerMenu;
 import com.ptr5409.planetary.machine.MachineMenu;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraftforge.common.extensions.IForgeMenuType;
@@ -14,6 +15,8 @@ public final class ModMenus {
             DeferredRegister.create(ForgeRegistries.MENU_TYPES, PlanetaryStray.MOD_ID);
     public static final RegistryObject<MenuType<MachineMenu>> MACHINE = MENUS.register("machine",
             () -> IForgeMenuType.create(MachineMenu::new));
+    public static final RegistryObject<MenuType<AnalyzerMenu>> ANALYZER = MENUS.register("analyzer",
+            () -> IForgeMenuType.create(AnalyzerMenu::new));
 
     private ModMenus() {
     }

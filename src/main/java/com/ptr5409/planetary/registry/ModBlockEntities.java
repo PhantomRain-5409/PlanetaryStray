@@ -12,7 +12,7 @@ public final class ModBlockEntities {
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
             DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, PlanetaryStray.MOD_ID);
     public static final RegistryObject<BlockEntityType<MachineBlockEntity>> MACHINE = BLOCK_ENTITIES.register(
-            "machine", () -> BlockEntityType.Builder.of(MachineBlockEntity::new,
+            "machine", () -> BlockEntityType.Builder.of(MachineBlockEntity::create,
                     ModBlocks.ASSEMBLY_MACHINE.get(), ModBlocks.REDSTONE_GENERATOR.get(),
                     ModBlocks.ELECTROLYSIS_MACHINE.get(), ModBlocks.ANALYZER.get(),
                     ModBlocks.CRUSHING_SEPARATOR.get(), ModBlocks.REDUCTION_FURNACE.get(),

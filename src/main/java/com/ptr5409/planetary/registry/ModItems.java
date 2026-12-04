@@ -15,6 +15,7 @@ import net.minecraftforge.registries.RegistryObject;
 public final class ModItems {
     public static final DeferredRegister<Item> ITEMS =
             DeferredRegister.create(ForgeRegistries.ITEMS, PlanetaryStray.MOD_ID);
+    public static final RegistryObject<Item> DATA_CARD = register("data_card", 64);
 
     static {
         List.of(
@@ -35,7 +36,6 @@ public final class ModItems {
                 new ItemSpec("compressed_hydrogen_canister", 16),
                 new ItemSpec("compressed_oxygen_canister", 16),
                 new ItemSpec("compressed_olefin_canister", 16),
-                new ItemSpec("data_card", 64),
                 new ItemSpec("nitrogen_data_card", 1),
                 new ItemSpec("oxygen_data_card", 1),
                 new ItemSpec("quartz_data_card", 1),
