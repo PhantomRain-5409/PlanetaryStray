@@ -1,0 +1,1 @@
+{"type":"minecraft:block","pools":[{"rolls":1,"entries":[{"type":"minecraft:item","name":"planetary_stray:ammonia_ice_cloud"}],"conditions":[{"condition":"minecraft:survives_explosion"}]}]}

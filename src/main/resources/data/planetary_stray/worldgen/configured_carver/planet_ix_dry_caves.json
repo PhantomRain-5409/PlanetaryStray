@@ -1,0 +1,47 @@
+{
+  "type": "planetary_stray:planet_dry_caves",
+  "config": {
+    "probability": 0.19,
+    "y": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {
+        "absolute": 16
+      },
+      "max_inclusive": {
+        "absolute": 70
+      }
+    },
+    "yScale": {
+      "type": "minecraft:uniform",
+      "value": {
+        "min_inclusive": 0.65,
+        "max_exclusive": 1.1
+      }
+    },
+    "lava_level": {
+      "absolute": 0
+    },
+    "replaceable": "#planetary_stray:planet_ix_stone",
+    "horizontal_radius_multiplier": {
+      "type": "minecraft:uniform",
+      "value": {
+        "min_inclusive": 1.0,
+        "max_exclusive": 1.65
+      }
+    },
+    "vertical_radius_multiplier": {
+      "type": "minecraft:uniform",
+      "value": {
+        "min_inclusive": 0.8,
+        "max_exclusive": 1.4
+      }
+    },
+    "floor_level": {
+      "type": "minecraft:uniform",
+      "value": {
+        "min_inclusive": -1.0,
+        "max_exclusive": -0.5
+      }
+    }
+  }
+}

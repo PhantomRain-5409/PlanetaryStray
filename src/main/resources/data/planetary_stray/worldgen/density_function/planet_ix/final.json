@@ -1,0 +1,80 @@
+{
+  "type": "minecraft:min",
+  "argument1": {
+    "type": "minecraft:mul",
+    "argument1": 0.25,
+    "argument2": {
+      "type": "minecraft:add",
+      "argument1": "planetary_stray:planet_ix/target_height",
+      "argument2": {
+        "type": "minecraft:y_clamped_gradient",
+        "from_y": 0,
+        "to_y": 320,
+        "from_value": 0.0,
+        "to_value": -320.0
+      }
+    }
+  },
+  "argument2": {
+    "type": "minecraft:range_choice",
+    "input": {
+      "type": "minecraft:noise",
+      "noise": "planetary_stray:planet_ix/rift",
+      "xz_scale": 1,
+      "y_scale": 0.0
+    },
+    "min_inclusive": -0.43,
+    "max_exclusive": -0.25,
+    "when_in_range": {
+      "type": "minecraft:range_choice",
+      "input": "planetary_stray:planet_ix/continents",
+      "min_inclusive": -0.3,
+      "max_exclusive": 1.0,
+      "when_in_range": {
+        "type": "minecraft:range_choice",
+        "input": {
+          "type": "minecraft:noise",
+          "noise": "planetary_stray:planet_ix/rift_cut",
+          "xz_scale": 0.55,
+          "y_scale": 0.0
+        },
+        "min_inclusive": -0.045,
+        "max_exclusive": 0.045,
+        "when_in_range": {
+          "type": "minecraft:range_choice",
+          "input": {
+            "type": "minecraft:add",
+            "argument1": "planetary_stray:planet_ix/target_height",
+            "argument2": {
+              "type": "minecraft:y_clamped_gradient",
+              "from_y": 0,
+              "to_y": 320,
+              "from_value": 0.0,
+              "to_value": -320.0
+            }
+          },
+          "min_inclusive": 0.0,
+          "max_exclusive": 72.0,
+          "when_in_range": {
+            "type": "minecraft:range_choice",
+            "input": {
+              "type": "minecraft:y_clamped_gradient",
+              "from_y": 0,
+              "to_y": 320,
+              "from_value": 0.0,
+              "to_value": 320.0
+            },
+            "min_inclusive": 66.0,
+            "max_exclusive": 320.0,
+            "when_in_range": -1.0,
+            "when_out_of_range": 1.0
+          },
+          "when_out_of_range": 1.0
+        },
+        "when_out_of_range": 1.0
+      },
+      "when_out_of_range": 1.0
+    },
+    "when_out_of_range": 1.0
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "replace": false,
+  "values": [
+    "planetary_stray:alkane_ice_matrix",
+    "planetary_stray:fractured_ice_matrix",
+    "planetary_stray:pyroxene_ice_matrix",
+    "planetary_stray:porphyritic_ice_matrix",
+    "planetary_stray:ice_vii",
+    "planetary_stray:valiz_ice_matrix_ore",
+    "planetary_stray:convection_column",
+    "planetary_stray:corrosion_column",
+    "planetary_stray:sieve_form",
+    "planetary_stray:valve_form",
+    "planetary_stray:bone_form",
+    "planetary_stray:cavity_form",
+    "planetary_stray:immature_column",
+    "planetary_stray:dissolution_stalagmite"
+  ]
+}

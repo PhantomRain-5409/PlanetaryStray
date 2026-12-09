@@ -3,6 +3,7 @@ package com.ptr5409.planetary.worldgen;
 import com.mojang.logging.LogUtils;
 import com.ptr5409.planetary.PlanetaryStray;
 import com.ptr5409.planetary.registry.ModBlocks;
+import com.ptr5409.planetary.registry.ModFluids;
 import com.ptr5409.planetary.config.MoonConfig;
 import com.ptr5409.planetary.machine.MachineBlockEntity;
 import com.ptr5409.planetary.item.WrenchItem;
@@ -10,6 +11,7 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.QuartPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -49,6 +51,81 @@ public final class MoonWorldgenCheck {
                     moon.registryAccess().registryOrThrow(Registries.NOISE).asLookup(), seed);
             checkSeed(helper, moon, generator, state, seed, seed == moon.getSeed());
         }
+    }
+
+    @GameTest(template = "worldgen_check", timeoutTicks = 400)
+    public static void planetIxDimensionAndTerrainLoad(GameTestHelper helper) {
+        ServerLevel planet = helper.getLevel().getServer().getLevel(ResourceKey.create(
+                Registries.DIMENSION, new ResourceLocation(PlanetaryStray.MOD_ID, "planet_ix")));
+        helper.assertTrue(planet != null, "Planet IX dimension was not loaded");
+        var generator = (NoiseBasedChunkGenerator) planet.getChunkSource().getGenerator();
+        RandomState state = RandomState.create(generator.generatorSettings().value(),
+                planet.registryAccess().registryOrThrow(Registries.NOISE).asLookup(), planet.getSeed());
+        int surface = generator.getBaseHeight(8, 8, Heightmap.Types.WORLD_SURFACE_WG, planet, state);
+        helper.assertTrue(surface >= 20 && surface <= 170,
+                "Planet IX surface should remain near the configured ammonia sea level, actual=" + surface);
+        helper.assertTrue(planet.getMinBuildHeight() == 0 && planet.getMaxBuildHeight() == 320,
+                "Planet IX build range should be Y=0..319");
+        Map<String, Integer> biomes = new LinkedHashMap<>();
+        BlockPos ammoniaSample = null;
+        BlockPos stormSample = null;
+        for (int x = 8192; x <= 12288; x += 128) {
+            for (int z = 8192; z <= 12288; z += 128) {
+                var biome = generator.getBiomeSource().getNoiseBiome(
+                        QuartPos.fromBlock(x), 0, QuartPos.fromBlock(z), state.sampler());
+                String name = biome.unwrapKey().orElseThrow().location().getPath();
+                biomes.merge(name, 1, Integer::sum);
+                if (name.equals("ammonia_sea") && ammoniaSample == null) ammoniaSample = new BlockPos(x, 0, z);
+                if (name.equals("storm_wasteland") && stormSample == null) stormSample = new BlockPos(x, 0, z);
+            }
+        }
+        for (String name : new String[]{"ice_matrix_wasteland", "ice_matrix_rift", "ammonia_sea", "storm_wasteland"}) {
+            helper.assertTrue(biomes.getOrDefault(name, 0) > 0,
+                    "Planet IX biome should occur in deterministic climate samples: " + name + " " + biomes);
+        }
+        helper.assertTrue(ammoniaSample != null, "Noise samples should include ammonia seas");
+        var seaChunk = planet.getChunk(ammoniaSample.getX() >> 4, ammoniaSample.getZ() >> 4);
+        boolean foundAmmonia = false;
+        for (int x = 0; x < 16 && !foundAmmonia; x++) {
+            for (int z = 0; z < 16 && !foundAmmonia; z++) {
+                for (int y = 40; y <= 64; y++) {
+                    if (seaChunk.getFluidState(new BlockPos((ammoniaSample.getX() & ~15) + x, y,
+                            (ammoniaSample.getZ() & ~15) + z)).is(ModFluids.SOURCE.get())) {
+                        foundAmmonia = true;
+                        break;
+                    }
+                }
+            }
+        }
+        helper.assertTrue(foundAmmonia, "Generated ammonia sea chunks should contain liquid ammonia");
+
+        int localX = ammoniaSample.getX() & 15;
+        int localZ = ammoniaSample.getZ() & 15;
+        int floorY = seaChunk.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, localX, localZ) - 1;
+        var floor = seaChunk.getBlockState(new BlockPos(ammoniaSample.getX(), floorY, ammoniaSample.getZ()));
+        helper.assertTrue(floorY >= 22 && (floor.is(ModBlocks.ALKANE_ICE_MATRIX.get()) || floor.is(ModBlocks.ICE_VII.get())),
+                "Ammonia sea floors should have an alkane cap with ice VII surface patches");
+
+        helper.assertTrue(stormSample != null, "Noise samples should include storm wastelands");
+        boolean foundCloudBlock = false;
+        for (int dx = -2; dx <= 2 && !foundCloudBlock; dx++) {
+            var stormChunk = planet.getChunk((stormSample.getX() >> 4) + dx, stormSample.getZ() >> 4);
+            for (int x = 0; x < 16 && !foundCloudBlock; x++) {
+                for (int z = 0; z < 16 && !foundCloudBlock; z++) {
+                    for (int y : new int[]{142, 181, 222}) {
+                        var block = stormChunk.getBlockState(new BlockPos(stormChunk.getPos().getMinBlockX() + x, y,
+                                stormChunk.getPos().getMinBlockZ() + z)).getBlock();
+                        if (block == ModBlocks.AMMONIA_ICE_CLOUD.get() || block == ModBlocks.METHANE_ICE_CLOUD.get()
+                                || block == ModBlocks.HELIUM_ICE_CLOUD.get() || block == ModBlocks.HYDROGEN_ICE_CLOUD.get()) {
+                            foundCloudBlock = true;
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+        helper.assertTrue(foundCloudBlock, "Storm wasteland regions should contain physical cloud ribbons separated by gaps");
+        helper.succeed();
     }
 
     @GameTest(template = "worldgen_check", timeoutTicks = 400)

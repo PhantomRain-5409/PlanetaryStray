@@ -1,0 +1,40 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "planetary_stray:block/organism/cavity_form"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "planetary_stray:block/organism/cavity_form"
+        },
+        "south": {
+          "texture": "planetary_stray:block/organism/cavity_form"
+        },
+        "east": {
+          "texture": "planetary_stray:block/organism/cavity_form"
+        },
+        "west": {
+          "texture": "planetary_stray:block/organism/cavity_form"
+        },
+        "up": {
+          "texture": "planetary_stray:block/organism/cavity_form"
+        },
+        "down": {
+          "texture": "planetary_stray:block/organism/cavity_form"
+        }
+      }
+    }
+  ]
+}

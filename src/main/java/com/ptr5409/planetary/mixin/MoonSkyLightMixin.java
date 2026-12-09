@@ -1,6 +1,7 @@
 package com.ptr5409.planetary.mixin;
 
 import com.ptr5409.planetary.worldgen.MoonRegions;
+import com.ptr5409.planetary.worldgen.PlanetIx;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.chunk.LightChunkGetter;
 import net.minecraft.world.level.lighting.LightEngine;
@@ -19,8 +20,12 @@ public abstract class MoonSkyLightMixin {
 
     @Inject(method = "getLightValue", at = @At("RETURN"), cancellable = true)
     private void planetary$spatialSkylight(BlockPos pos, CallbackInfoReturnable<Integer> callback) {
-        if ((Object) this instanceof SkyLightEngine && MoonRegions.isMoon(chunkSource.getLevel())) {
-            callback.setReturnValue(MoonRegions.skyLight(callback.getReturnValueI(), pos.getX()));
+        if ((Object) this instanceof SkyLightEngine) {
+            if (PlanetIx.isDimension(chunkSource.getLevel())) {
+                callback.setReturnValue(8);
+            } else if (MoonRegions.isMoon(chunkSource.getLevel())) {
+                callback.setReturnValue(MoonRegions.skyLight(callback.getReturnValueI(), pos.getX()));
+            }
         }
     }
 }

@@ -3,6 +3,11 @@ package com.ptr5409.planetary.registry;
 import com.ptr5409.planetary.PlanetaryStray;
 import com.ptr5409.planetary.machine.MachineBlock;
 import com.ptr5409.planetary.machine.MachineModuleBlock;
+import com.ptr5409.planetary.block.AtmosphereCloudBlock;
+import com.ptr5409.planetary.block.PlanetaryIceBlock;
+import com.ptr5409.planetary.block.FourWayModelBlock;
+import com.ptr5409.planetary.block.CavityFormBlock;
+import com.ptr5409.planetary.block.CorrosionColumnBlock;
 import java.util.function.Supplier;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.GravelBlock;
@@ -56,6 +61,49 @@ public final class ModBlocks {
             new Block(rock(2.0F, 2.0F, SoundType.STONE)));
     public static final RegistryObject<Block> SALT_ORE = register("salt_ore", () ->
             new Block(rock(2.0F, 2.0F, SoundType.STONE)));
+
+    public static final RegistryObject<Block> ALKANE_ICE_MATRIX = register("alkane_ice_matrix", () ->
+            new PlanetaryIceBlock(rock(1.0F, 3.0F, SoundType.CALCITE)));
+    public static final RegistryObject<Block> FRACTURED_ICE_MATRIX = register("fractured_ice_matrix", () ->
+            new Block(rock(0.5F, 1.0F, SoundType.CALCITE)));
+    public static final RegistryObject<Block> PYROXENE_ICE_MATRIX = register("pyroxene_ice_matrix", () ->
+            new PlanetaryIceBlock(rock(1.0F, 3.0F, SoundType.TUFF)));
+    public static final RegistryObject<Block> PORPHYRITIC_ICE_MATRIX = register("porphyritic_ice_matrix", () ->
+            new PlanetaryIceBlock(rock(2.0F, 5.0F, SoundType.TUFF)));
+    public static final RegistryObject<Block> AMMONIA_ICE_CLOUD = register("ammonia_ice_cloud", () ->
+            new AtmosphereCloudBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PINK).sound(SoundType.WOOL)));
+    public static final RegistryObject<Block> METHANE_ICE_CLOUD = register("methane_ice_cloud", () ->
+            new AtmosphereCloudBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_BLUE).sound(SoundType.WOOL)));
+    public static final RegistryObject<Block> HELIUM_ICE_CLOUD = register("helium_ice_cloud", () ->
+            new AtmosphereCloudBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_BLUE).sound(SoundType.WOOL)));
+    public static final RegistryObject<Block> HYDROGEN_ICE_CLOUD = register("hydrogen_ice_cloud", () ->
+            new AtmosphereCloudBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_BLUE).sound(SoundType.WOOL)));
+    public static final RegistryObject<Block> ICE_VII = register("ice_vii", () ->
+            new Block(rock(4.0F, 2.0F, SoundType.AMETHYST)));
+    public static final RegistryObject<Block> VALIZ_ICE_MATRIX_ORE = register("valiz_ice_matrix_ore", () ->
+            new PlanetaryIceBlock(rock(2.0F, 5.0F, SoundType.TUFF)));
+    public static final RegistryObject<Block> CONVECTION_COLUMN = register("convection_column", () ->
+            new Block(rock(2.0F, 5.0F, SoundType.BONE_BLOCK)));
+    public static final RegistryObject<Block> CORROSION_COLUMN = register("corrosion_column", () ->
+            new CorrosionColumnBlock(rock(2.0F, 5.0F, SoundType.BONE_BLOCK)));
+    public static final RegistryObject<Block> SIEVE_FORM = register("sieve_form", () ->
+            new FourWayModelBlock(rock(1.0F, 2.0F, SoundType.BONE_BLOCK), FourWayModelBlock.Form.SIEVE));
+    public static final RegistryObject<Block> VALVE_FORM = register("valve_form", () ->
+            new FourWayModelBlock(rock(1.0F, 2.0F, SoundType.BONE_BLOCK), FourWayModelBlock.Form.VALVE));
+    public static final RegistryObject<Block> BONE_FORM = register("bone_form", () ->
+            new FourWayModelBlock(rock(1.0F, 2.0F, SoundType.BONE_BLOCK), FourWayModelBlock.Form.BONE));
+    public static final RegistryObject<Block> CAVITY_FORM = register("cavity_form", () ->
+            new CavityFormBlock(rock(1.0F, 2.0F, SoundType.BONE_BLOCK)));
+    public static final RegistryObject<Block> IMMATURE_COLUMN = register("immature_column", () ->
+            new Block(rock(1.0F, 2.0F, SoundType.BONE_BLOCK)));
+    public static final RegistryObject<Block> DISSOLUTION_STALAGMITE = register("dissolution_stalagmite", () ->
+            new CorrosionColumnBlock(rock(2.0F, 5.0F, SoundType.BONE_BLOCK), true));
+
+    public static final RegistryObject<Block> LIQUID_AMMONIA = BLOCKS.register("liquid_ammonia", () ->
+            new net.minecraft.world.level.block.LiquidBlock(
+                    () -> (net.minecraft.world.level.material.FlowingFluid) ModFluids.SOURCE.get(),
+                    BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_BLUE)
+                            .replaceable().noCollission().strength(100.0F).noLootTable()));
 
     public static final RegistryObject<Block> ASSEMBLY_MACHINE = machine("assembly_machine", 10.0F);
     public static final RegistryObject<Block> MACHINE_FRAME = machineShell("machine_frame", 10.0F);

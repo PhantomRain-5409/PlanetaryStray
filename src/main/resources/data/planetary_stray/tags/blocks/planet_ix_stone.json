@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "planetary_stray:alkane_ice_matrix",
+    "planetary_stray:fractured_ice_matrix",
+    "planetary_stray:pyroxene_ice_matrix",
+    "planetary_stray:porphyritic_ice_matrix"
+  ]
+}

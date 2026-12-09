@@ -1,0 +1,44 @@
+{
+  "type": "planetary_stray:planet_ix",
+  "generator": {
+    "type": "minecraft:noise",
+    "settings": "planetary_stray:planet_ix",
+    "biome_source": {
+      "type": "minecraft:multi_noise",
+      "biomes": [
+        {
+          "biome": "planetary_stray:ammonia_sea",
+          "parameters": {
+            "temperature": [-1.0, 1.0], "humidity": [-1.0, 1.0],
+            "continentalness": [-1.0, -0.65], "erosion": [-1.0, 1.0],
+            "depth": 0.0, "weirdness": [-1.0, 1.0], "offset": 0.0
+          }
+        },
+        {
+          "biome": "planetary_stray:ice_matrix_rift",
+          "parameters": {
+            "temperature": [-1.0, 1.0], "humidity": [-1.0, 1.0],
+            "continentalness": [-0.65, 1.0], "erosion": [-1.0, -0.35],
+            "depth": 0.0, "weirdness": [-1.0, 1.0], "offset": 0.0
+          }
+        },
+        {
+          "biome": "planetary_stray:storm_wasteland",
+          "parameters": {
+            "temperature": [-1.0, 1.0], "humidity": [0.35, 1.0],
+            "continentalness": [-0.65, 1.0], "erosion": [-0.35, 1.0],
+            "depth": 0.0, "weirdness": [-1.0, 1.0], "offset": 0.0
+          }
+        },
+        {
+          "biome": "planetary_stray:ice_matrix_wasteland",
+          "parameters": {
+            "temperature": [-1.0, 1.0], "humidity": [-1.0, 1.0],
+            "continentalness": [-0.65, 1.0], "erosion": [-0.35, 1.0],
+            "depth": 0.0, "weirdness": [-1.0, 1.0], "offset": 0.02
+          }
+        }
+      ]
+    }
+  }
+}

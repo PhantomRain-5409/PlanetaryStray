@@ -4,6 +4,7 @@ import com.ptr5409.planetary.registry.ModBlocks;
 import com.ptr5409.planetary.registry.ModBlockEntities;
 import com.ptr5409.planetary.registry.ModCreativeTabs;
 import com.ptr5409.planetary.registry.ModItems;
+import com.ptr5409.planetary.registry.ModFluids;
 import com.ptr5409.planetary.registry.ModMenus;
 import com.ptr5409.planetary.registry.ModMachineRecipes;
 import com.ptr5409.planetary.worldgen.ModWorldgenTypes;
@@ -23,11 +24,15 @@ public final class PlanetaryStray {
         ModLoadingContext.get().registerConfig(ModConfig.Type.SERVER, MoonConfig.SPEC);
         IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
         ModBlocks.BLOCKS.register(modBus);
+        ModFluids.FLUID_TYPES.register(modBus);
+        ModFluids.FLUIDS.register(modBus);
         ModBlockEntities.BLOCK_ENTITIES.register(modBus);
         ModItems.ITEMS.register(modBus);
         ModMenus.MENUS.register(modBus);
         ModMachineRecipes.SERIALIZERS.register(modBus);
         ModCreativeTabs.TABS.register(modBus);
         ModWorldgenTypes.DENSITY_FUNCTIONS.register(modBus);
+        ModWorldgenTypes.FEATURES.register(modBus);
+        ModWorldgenTypes.CARVERS.register(modBus);
     }
 }

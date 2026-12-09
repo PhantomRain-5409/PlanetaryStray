@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "tip=false": {
+      "model": "planetary_stray:block/corrosion_column"
+    },
+    "tip=true": {
+      "model": "planetary_stray:block/corrosion_stalagmite"
+    }
+  }
+}

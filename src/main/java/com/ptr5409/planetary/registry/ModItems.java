@@ -16,6 +16,9 @@ public final class ModItems {
     public static final DeferredRegister<Item> ITEMS =
             DeferredRegister.create(ForgeRegistries.ITEMS, PlanetaryStray.MOD_ID);
     public static final RegistryObject<Item> DATA_CARD = register("data_card", 64);
+    public static final RegistryObject<Item> LIQUID_AMMONIA_BUCKET = ITEMS.register("liquid_ammonia_bucket",
+            () -> new net.minecraft.world.item.BucketItem(ModFluids.SOURCE,
+                    new Item.Properties().craftRemainder(net.minecraft.world.item.Items.BUCKET).stacksTo(1)));
 
     static {
         List.of(
@@ -94,6 +97,16 @@ public final class ModItems {
                 new ItemSpec("electric_motor", 64),
                 new ItemSpec("circuit_board", 16),
                 new ItemSpec("salt", 64),
+                new ItemSpec("control_chip", 16),
+                new ItemSpec("rocket_nozzle", 16),
+                new ItemSpec("critical_microcrystal", 64),
+                new ItemSpec("complex_microcrystal", 64),
+                new ItemSpec("valiz", 64),
+                new ItemSpec("ammonia_silica_casing", 64),
+                new ItemSpec("dielectric_membrane", 64),
+                new ItemSpec("ammonia_ice_gel", 64),
+                new ItemSpec("spectral_gel", 64),
+                new ItemSpec("ni_p_superconductor", 64),
                 // 保留已发布名称；新表中对应的通用数据卡 ID 为 data_card。
                 new ItemSpec("mineral_data_card", 64)
         ).forEach(spec -> register(spec.id(), spec.maxStackSize()));

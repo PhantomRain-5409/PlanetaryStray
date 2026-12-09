@@ -61,7 +61,8 @@ mixin {
 
 // 生成验收仅在显式指定时加载，测试类和模板不进入发布 JAR。
 if (providers.gradleProperty('worldgenCheck').isPresent()) {
-    minecraft.runs.gameTestServer.workingDirectory project.file('run/worldgen-check')
+    minecraft.runs.gameTestServer.workingDirectory project.file(
+            providers.gradleProperty('worldgenCheckDirectory').getOrElse('run/worldgen-check'))
     minecraft.runs.gameTestServer.mods {
         "${mod_id}" {
             source sourceSets.test

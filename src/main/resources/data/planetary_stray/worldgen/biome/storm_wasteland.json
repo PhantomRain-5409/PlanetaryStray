@@ -1,0 +1,34 @@
+{
+  "has_precipitation": false,
+  "temperature": 0.0,
+  "downfall": 0.0,
+  "effects": {
+    "sky_color": 0,
+    "fog_color": 0,
+    "water_color": 13558769,
+    "water_fog_color": 2107440,
+    "grass_color": 0,
+    "foliage_color": 0
+  },
+  "spawners": {},
+  "spawn_costs": {},
+  "carvers": {
+    "air": [
+      "planetary_stray:planet_ix_dry_caves"
+    ]
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "planetary_stray:cloud_banks",
+      "planetary_stray:ammonia_columns",
+      "planetary_stray:dissolution_stalagmites"
+    ]
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "textures": {
+    "face": "planetary_stray:block/organism/cavity_form_in",
+    "particle": "planetary_stray:block/organism/cavity_form"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        15.999
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "south": {
+          "texture": "#face",
+          "cullface": "south"
+        }
+      }
+    }
+  ]
+}
